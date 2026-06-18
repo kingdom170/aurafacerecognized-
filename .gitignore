@@ -31,14 +31,30 @@ ENV/
 *.swp
 *.swo
 
-# Checkpoint files
+# Checkpoint files (PyTorch legacy)
 *.ckpt
 *.pth
 *.pt
 
-# Database
+# Database / index (production data — do NOT commit)
 *.pkl
 face_db/
+face_data.sqlite
+face_index.bin
+*.bak
+
+# ONNX Models (too large for GitHub — 260 MB each)
+*.onnx
+offline_face_app/models/
+
+# Legacy archive folder
+legacy_archive/
+
+# Test images (local only)
+offline_face_app/test_images/
+
+# Generated test artifacts
+offline_face_app/threshold_results.csv
 
 # OS
 .DS_Store
