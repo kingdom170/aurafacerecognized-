@@ -354,7 +354,7 @@ def run_benchmark(detector, embedder, db, args, force_providers=None):
             emb_ms_frame += emb_ms
 
             t0      = time.perf_counter()
-            name, sim = db.search(emb)
+            name, sim, _ = db.search(emb)   # updated: search() now returns 3 values
             hnsw_ms = (time.perf_counter() - t0) * 1000
             hnsw_ms_frame += hnsw_ms
 

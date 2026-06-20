@@ -25,7 +25,7 @@ class YuNetDetector:
         )
         
     def detect_and_align(self, img_bgr, crop_size=(112, 112)):
-        """Returns: list of dicts with 'bbox', 'score', 'aligned_face'"""
+        """Returns: list of dicts with 'bbox', 'score', 'aligned_face', 'lmk'"""
         height, width = img_bgr.shape[:2]
         self.detector.setInputSize((width, height))
         
@@ -57,7 +57,8 @@ class YuNetDetector:
             results.append({
                 'bbox': [x1, y1, x1+w, y1+h],
                 'score': score,
-                'aligned_face': aligned # BGR format
+                'aligned_face': aligned, # BGR format
+                'lmk': lmk
             })
             
         return results
